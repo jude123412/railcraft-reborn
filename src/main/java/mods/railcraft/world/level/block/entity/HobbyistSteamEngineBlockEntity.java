@@ -136,9 +136,10 @@ public class HobbyistSteamEngineBlockEntity extends SteamEngineBlockEntity {
         }
     }
 
+    @Nullable
     @Override
-    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-        return new HobbyistSteamEngineMenu(id, inventory, this);
+    public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
+        return new HobbyistSteamEngineMenu(containerId, inventory, this);
     }
 
     @Override

@@ -47,6 +47,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
 import java.awt.*;
@@ -175,7 +176,11 @@ public class SteamEngineBlock extends BaseEntityBlock {
             }
             // Open GUI
             if (player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(engine);
+                level.getBlockEntity(pos, RailcraftBlockEntityTypes.HOBBYIST_STEAM_ENGINE.get())
+                        .ifPresent(blockEntity -> NetworkHooks.openScreen(serverPlayer, blockEntity, pos));
+
+                level.getBlockEntity(pos, RailcraftBlockEntityTypes.STEAM_ENGINE.get())
+                        .ifPresent(blockEntity -> NetworkHooks.openScreen(serverPlayer, blockEntity, pos));
             }
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
