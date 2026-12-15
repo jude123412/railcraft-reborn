@@ -22,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.items.IItemHandler;
@@ -46,7 +47,7 @@ public class HobbyistSteamEngineBlockEntity extends SteamEngineBlockEntity {
         @Override
         public boolean canPlaceItem(int slot, ItemStack itemStack) {
             return switch (slot) {
-                case SLOT_FUEL -> itemStack.getBurnTime(null) > 0;
+                case SLOT_FUEL -> ForgeHooks.getBurnTime(itemStack, null) > 0;
                 case SLOT_LIQUID_INPUT -> FluidUtil.getFluidContained(itemStack)
                         .map(fluid -> fluid.getFluid().is(FluidTags.WATER))
                         .orElse(false);
