@@ -18,6 +18,7 @@ import mods.railcraft.integrations.jei.RecipeTypes;
 import mods.railcraft.integrations.jei.recipe.SolidBoilerJEIRecipe;
 import mods.railcraft.world.item.RailcraftItems;
 import mods.railcraft.world.level.material.RailcraftFluids;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -91,7 +92,10 @@ public class SolidBoilerRecipeCategory implements IRecipeCategory<SolidBoilerJEI
         .setFluidRenderer(1000, true, 16, 47);
     builder.addSlot(RecipeIngredientRole.INPUT, 46, 20)
         .addItemStack(recipe.fuel())
-        .setFluidRenderer(1000, true, 16, 16);
+        .setFluidRenderer(1000, true, 16, 16)
+        .addTooltipCallback((recipeSlotView, tooltip) -> tooltip.add(
+                Component.translatable(Translations.Jei.SOLID_BOILER_HEAT, Math.round(ForgeHooks.getBurnTime(recipe.fuel(), null)))
+                        .withStyle(ChatFormatting.GRAY)));
   }
 
   public static List<SolidBoilerJEIRecipe> getBoilerRecipes() {
