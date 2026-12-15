@@ -13,12 +13,13 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mods.railcraft.Translations;
 import mods.railcraft.api.core.RailcraftConstants;
+import mods.railcraft.api.fuel.FuelUtil;
 import mods.railcraft.integrations.jei.RailcraftJeiPlugin;
 import mods.railcraft.integrations.jei.RecipeTypes;
 import mods.railcraft.integrations.jei.recipe.FluidBoilerJEIRecipe;
-import mods.railcraft.tags.RailcraftTags;
 import mods.railcraft.world.item.RailcraftItems;
 import mods.railcraft.world.level.material.RailcraftFluids;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -85,23 +86,27 @@ public class FluidBoilerRecipeCategory implements IRecipeCategory<FluidBoilerJEI
   public void setRecipe(IRecipeLayoutBuilder builder, FluidBoilerJEIRecipe recipe, IFocusGroup focuses) {
     builder.addSlot(RecipeIngredientRole.OUTPUT, 1, 4)
         .addIngredient(ForgeTypes.FLUID_STACK, recipe.steam())
-        .setFluidRenderer(10_000, true, 16, 47);
+        .setFluidRenderer(1000, true, 16, 47);
     builder.addSlot(RecipeIngredientRole.INPUT, 73, 4)
         .addIngredient(ForgeTypes.FLUID_STACK, recipe.fuel())
-        .setFluidRenderer(10_000, true, 16, 47);
+        .setFluidRenderer(1000, true, 16, 47)
+        .addTooltipCallback((recipeSlotView, tooltip) -> tooltip.add(
+            Component.translatable(Translations.Jei.FLUID_BOILER_HEAT, Math.round(recipe.heatValuePerBucket()))
+                      .withStyle(ChatFormatting.GRAY)));
     builder.addSlot(RecipeIngredientRole.INPUT, 100, 4)
         .addIngredient(ForgeTypes.FLUID_STACK, recipe.water())
-        .setFluidRenderer(10_000, true, 16, 47);
+        .setFluidRenderer(1000, true, 16, 47);
   }
 
   public static List<FluidBoilerJEIRecipe> getBoilerRecipes() {
-    return ForgeRegistries.FLUIDS.tags()
-        .getTag(RailcraftTags.Fluids.CREOSOTE)
+    return ForgeRegistries.FLUIDS.getValues()
         .stream()
+        .filter(fluid -> fluid != Fluids.EMPTY && fluid.defaultFluidState().isSource() && FuelUtil.fuelManager().getFuelValue(fluid) > 0)
         .map(fluid -> new FluidBoilerJEIRecipe(
-            new FluidStack(fluid, 10_000),
-            new FluidStack(Fluids.WATER, 10_000),
-            new FluidStack(RailcraftFluids.STEAM.get(), 10_000),
+            new FluidStack(fluid, 1000),
+            FuelUtil.fuelManager().getFuelValue(fluid),
+            new FluidStack(Fluids.WATER, 1000),
+            new FluidStack(RailcraftFluids.STEAM.get(), 1000),
             100))
         .toList();
   }
