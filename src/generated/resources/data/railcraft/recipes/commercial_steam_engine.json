@@ -3,13 +3,13 @@
   "category": "misc",
   "key": {
     "a": {
-      "tag": "c:plates/iron"
+      "tag": "forge:plates/iron"
     },
     "b": {
-      "tag": "c:glass_blocks/colorless"
+      "tag": "forge:glass/colorless"
     },
     "c": {
-      "tag": "c:gears/iron"
+      "tag": "forge:gears/iron"
     },
     "d": {
       "item": "minecraft:piston"
@@ -21,7 +21,7 @@
     "cdc"
   ],
   "result": {
-    "count": 1,
-    "id": "railcraft:commercial_steam_engine"
-  }
+    "item": "railcraft:commercial_steam_engine"
+  },
+  "show_notification": true
 }
