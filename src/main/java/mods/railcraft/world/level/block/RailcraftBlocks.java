@@ -1434,6 +1434,7 @@ public class RailcraftBlocks {
                   .strength(50.0F)
                   .pushReaction(PushReaction.DESTROY)
                   .noLootTable()
+                  .replaceable()
                   .sound(SoundType.EMPTY)));
 
   public static final RegistryObject<CrushedObsidian> CRUSHED_OBSIDIAN =
