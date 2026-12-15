@@ -20,8 +20,10 @@ import mods.railcraft.world.level.block.entity.BlastFurnaceBlockEntity;
 import mods.railcraft.world.level.block.entity.CokeOvenBlockEntity;
 import mods.railcraft.world.level.block.entity.CrusherBlockEntity;
 import mods.railcraft.world.level.block.entity.FeedStationBlockEntity;
+import mods.railcraft.world.level.block.entity.HobbyistSteamEngineBlockEntity;
 import mods.railcraft.world.level.block.entity.ManualRollingMachineBlockEntity;
 import mods.railcraft.world.level.block.entity.PoweredRollingMachineBlockEntity;
+import mods.railcraft.world.level.block.entity.SteamEngineBlockEntity;
 import mods.railcraft.world.level.block.entity.SteamOvenBlockEntity;
 import mods.railcraft.world.level.block.entity.SteamTurbineBlockEntity;
 import mods.railcraft.world.level.block.entity.SwitchTrackRouterBlockEntity;
@@ -70,7 +72,15 @@ public class RailcraftMenuTypes {
       deferredRegister.register("fluid_fueled_steam_boiler",
           () -> blockEntityMenu(SteamBoilerBlockEntity.class, FluidFueledSteamBoilerMenu::new));
 
-  public static final RegistryObject<MenuType<SteamTurbineMenu>> STEAM_TURBINE =
+    public static final RegistryObject<MenuType<HobbyistSteamEngineMenu>> HOBBYIST_STEAM_ENGINE =
+      deferredRegister.register("hobbyist_steam_engine",
+          () -> blockEntityMenu(HobbyistSteamEngineBlockEntity.class, HobbyistSteamEngineMenu::new));
+
+    public static final RegistryObject<MenuType<SteamEngineMenu>> STEAM_ENGINE =
+      deferredRegister.register("steam_engine",
+          () -> blockEntityMenu(SteamEngineBlockEntity.class, SteamEngineMenu::new));
+
+    public static final RegistryObject<MenuType<SteamTurbineMenu>> STEAM_TURBINE =
       deferredRegister.register("steam_turbine",
           () -> blockEntityMenu(SteamTurbineBlockEntity.class, SteamTurbineMenu::new));
 

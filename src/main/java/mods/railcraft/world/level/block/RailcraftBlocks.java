@@ -289,6 +289,26 @@ public class RailcraftBlocks {
               .sound(SoundType.WOOD)
               .requiresCorrectToolForDrops()));
 
+  public static final RegistryObject<SteamEngineBlock> HOBBYIST_STEAM_ENGINE =
+      deferredRegister.register("hobbyist_steam_engine",
+          () -> new SteamEngineBlock(SteamEngineBlock.Tier.HOBBYIST,
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.METAL)
+                        .strength(3.5F)
+                        .requiresCorrectToolForDrops()
+                        .noOcclusion()
+                        .sound(SoundType.METAL)));
+
+  public static final RegistryObject<SteamEngineBlock> COMMERCIAL_STEAM_ENGINE =
+      deferredRegister.register("commercial_steam_engine",
+          () -> new SteamEngineBlock(SteamEngineBlock.Tier.COMMERCIAL,
+                BlockBehaviour.Properties.copy(HOBBYIST_STEAM_ENGINE.get())));
+
+  public static final RegistryObject<SteamEngineBlock> INDUSTRIAL_STEAM_ENGINE =
+      deferredRegister.register("industrial_steam_engine",
+          () -> new SteamEngineBlock(SteamEngineBlock.Tier.INDUSTRIAL,
+                  BlockBehaviour.Properties.copy(HOBBYIST_STEAM_ENGINE.get())));
+
   public static final RegistryObject<BlastFurnaceBricksBlock> BLAST_FURNACE_BRICKS =
       deferredRegister.register("blast_furnace_bricks",
           () -> new BlastFurnaceBricksBlock(BlockBehaviour.Properties.of()

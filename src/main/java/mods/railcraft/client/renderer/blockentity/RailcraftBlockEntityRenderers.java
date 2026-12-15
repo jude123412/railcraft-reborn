@@ -50,6 +50,10 @@ public class RailcraftBlockEntityRenderers {
         supply(SteamTurbineRenderer::new));
     event.registerBlockEntityRenderer(RailcraftBlockEntityTypes.RITUAL.get(),
         RitualBlockRenderer::new);
+    event.registerBlockEntityRenderer(RailcraftBlockEntityTypes.HOBBYIST_STEAM_ENGINE.get(),
+          SteamEngineRenderer::new);
+    event.registerBlockEntityRenderer(RailcraftBlockEntityTypes.STEAM_ENGINE.get(),
+          SteamEngineRenderer::new);
   }
 
   private static <T extends BlockEntity> BlockEntityRendererProvider<T> supply(

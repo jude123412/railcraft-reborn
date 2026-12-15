@@ -125,6 +125,14 @@ public class RailcraftItems {
   public static final RegistryObject<BlockItem> STEAM_TURBINE =
       blockItem(RailcraftBlocks.STEAM_TURBINE);
 
+  public static final RegistryObject<BlockItem> HOBBYIST_STEAM_ENGINE =
+      blockItem(RailcraftBlocks.HOBBYIST_STEAM_ENGINE);
+
+  public static final RegistryObject<BlockItem> COMMERCIAL_STEAM_ENGINE =
+      blockItem(RailcraftBlocks.COMMERCIAL_STEAM_ENGINE);
+
+  public static final RegistryObject<BlockItem> INDUSTRIAL_STEAM_ENGINE =
+      blockItem(RailcraftBlocks.INDUSTRIAL_STEAM_ENGINE);
 
   public static final RegistryObject<BlockItem> BLAST_FURNACE_BRICKS =
       blockItem(RailcraftBlocks.BLAST_FURNACE_BRICKS);

@@ -736,9 +736,29 @@ public class RailcraftRecipeProvider extends RecipeProvider {
         .unlockedBy(getHasName(RailcraftItems.CHARGE_MOTOR.get()),
             has(RailcraftItems.CHARGE_MOTOR.get()))
         .save(consumer);
+      this.steamEngine(consumer, RailcraftItems.HOBBYIST_STEAM_ENGINE.get(),
+              RailcraftTags.Items.BRASS_PLATE, RailcraftTags.Items.BRASS_GEAR);
+      this.steamEngine(consumer, RailcraftItems.COMMERCIAL_STEAM_ENGINE.get(),
+              RailcraftTags.Items.IRON_PLATE, RailcraftTags.Items.IRON_GEAR);
+      this.steamEngine(consumer, RailcraftItems.INDUSTRIAL_STEAM_ENGINE.get(),
+              RailcraftTags.Items.STEEL_PLATE, RailcraftTags.Items.STEEL_GEAR);
     RailcraftSpecialRecipeBuilder.special(RailcraftRecipeSerializers.ROTOR_REPAIR.get())
         .save(consumer, "rotor_repair");
   }
+
+    private void steamEngine(Consumer<FinishedRecipe> consumer, ItemLike result, TagKey<Item> plate,
+                             TagKey<Item> gear) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, result)
+                .pattern("aaa")
+                .pattern(" b ")
+                .pattern("cdc")
+                .define('a', plate)
+                .define('b', Tags.Items.GLASS_COLORLESS)
+                .define('c', gear)
+                .define('d', Items.PISTON)
+                .unlockedBy("has_gear", has(gear))
+                .save(consumer);
+    }
 
   private void buildSignalBox(Consumer<FinishedRecipe> consumer) {
     signalBox(consumer, RailcraftItems.SIGNAL_CONTROLLER_BOX.get(),
