@@ -24,7 +24,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class SolidBoilerRecipeCategory implements IRecipeCategory<SolidBoilerJEIRecipe> {
 
@@ -83,17 +85,24 @@ public class SolidBoilerRecipeCategory implements IRecipeCategory<SolidBoilerJEI
   public void setRecipe(IRecipeLayoutBuilder builder, SolidBoilerJEIRecipe recipe, IFocusGroup focuses) {
     builder.addSlot(RecipeIngredientRole.OUTPUT, 1, 4)
         .addIngredient(ForgeTypes.FLUID_STACK, recipe.steam())
-        .setFluidRenderer(10_000, true, 16, 47);
+        .setFluidRenderer(1000, true, 16, 47);
     builder.addSlot(RecipeIngredientRole.INPUT, 100, 4)
         .addIngredient(ForgeTypes.FLUID_STACK, recipe.water())
-        .setFluidRenderer(10_000, true, 16, 47);
+        .setFluidRenderer(1000, true, 16, 47);
+    builder.addSlot(RecipeIngredientRole.INPUT, 46, 20)
+        .addItemStack(recipe.fuel())
+        .setFluidRenderer(1000, true, 16, 16);
   }
 
   public static List<SolidBoilerJEIRecipe> getBoilerRecipes() {
-    // Not the actual capacity, but is 10000 for a better visibility
-    return List.of(
-        new SolidBoilerJEIRecipe(new FluidStack(Fluids.WATER, 10_000),
-            new FluidStack(RailcraftFluids.STEAM.get(), 10_000), 100)
-    );
+    return ForgeRegistries.ITEMS.getValues()
+        .stream()
+        .filter(item -> ForgeHooks.getBurnTime(new ItemStack(item), null) > 0)
+        .map(item -> new SolidBoilerJEIRecipe(
+                new FluidStack(Fluids.WATER, 1000),
+                new FluidStack(RailcraftFluids.STEAM.get(), 1000),
+                new ItemStack(item, 1),
+                100))
+                .toList();
   }
 }
