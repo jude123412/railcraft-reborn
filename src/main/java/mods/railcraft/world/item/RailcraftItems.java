@@ -126,13 +126,13 @@ public class RailcraftItems {
       blockItem(RailcraftBlocks.STEAM_TURBINE);
 
   public static final RegistryObject<BlockItem> HOBBYIST_STEAM_ENGINE =
-      blockItem(RailcraftBlocks.HOBBYIST_STEAM_ENGINE);
+      steamEngineItem(RailcraftBlocks.HOBBYIST_STEAM_ENGINE);
 
   public static final RegistryObject<BlockItem> COMMERCIAL_STEAM_ENGINE =
-      blockItem(RailcraftBlocks.COMMERCIAL_STEAM_ENGINE);
+      steamEngineItem(RailcraftBlocks.COMMERCIAL_STEAM_ENGINE);
 
   public static final RegistryObject<BlockItem> INDUSTRIAL_STEAM_ENGINE =
-      blockItem(RailcraftBlocks.INDUSTRIAL_STEAM_ENGINE);
+      steamEngineItem(RailcraftBlocks.INDUSTRIAL_STEAM_ENGINE);
 
   public static final RegistryObject<BlockItem> BLAST_FURNACE_BRICKS =
       blockItem(RailcraftBlocks.BLAST_FURNACE_BRICKS);
@@ -1431,5 +1431,13 @@ public class RailcraftItems {
   private static RegistryObject<BlockItem> blockItem(RegistryObject<? extends Block> block) {
     var name = block.getId().getPath();
     return deferredRegister.register(name, () -> new BlockItem(block.get(), new Properties()));
+  }
+
+  private static RegistryObject<BlockItem> steamEngineItem(
+          RegistryObject<? extends Block> block) {
+      return deferredRegister.register(block.getId().getPath(),
+              () -> new SteamEngineBlockItem(
+                      block.get(),
+                      new Item.Properties()));
   }
 }
